@@ -61,6 +61,10 @@ extern "C" {
 static inline void* jx_array_create_ex(jx_allocator_i* allocator, const char* file, uint32_t line)
 {
 	void* buffer = allocator->realloc(allocator->m_Inst, NULL, sizeof(jx_array_header), 0, file, line);
+	if (!buffer) {
+		return NULL;
+	}
+
 	void* arr = (uint8_t*)buffer + sizeof(jx_array_header);
 	
 	jx_array_header* hdr = jx_array_hdr(arr);

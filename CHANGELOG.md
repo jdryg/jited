@@ -1,5 +1,12 @@
 ## Updates
 
+### 2026-11-28
+- app: UI style JSON
+- app: Added menu items for all available shortcuts (+ more)
+- disassembly: The disassembly view is now a closable window
+- disassembly: Disassemble data blocks (global variables)
+- disassembly: Filter symbols
+
 ### 2026-11-18
 - project.json: runtime.console_mode to open console for stdout/stderr output.
 - app/runtime: Expand environment variables in include folder and libraries.
