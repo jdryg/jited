@@ -14,7 +14,6 @@
 #ifndef _INC_WINDOWS
 #define _INC_WINDOWS
 
-#define NOWINBASEINTERLOCK
 #include <stdarg.h>
 #include <windef.h>
 #include <winbase.h>
@@ -43,8 +42,6 @@ HANDLE CreateWaitableTimerExW(LPSECURITY_ATTRIBUTES lpTimerAttributes, LPCWSTR l
 #define CP_SYMBOL                   42
 #define CP_UTF7                     65000
 #define CP_UTF8                     65001
-
-void __debugbreak();
 
 #endif // _INC_WINDOWS
 #endif // _WINDOWS_

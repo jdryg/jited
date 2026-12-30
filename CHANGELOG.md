@@ -1,5 +1,23 @@
 ## Updates
 
+### 2026-12-30
+- app: Externally modified files message box is shown when the document's tab is opened.
+- app: Fixed Find in Files crash with no opened folder.
+- app: The window is opened maximized (sokol_app patch)
+- app: Closing the app with unsaved documents asks the user to decide what to do.
+- app: Up/Down arrows work in document switcher (Ctrl+Tab held)
+- app: Added support for (Shift +) Tab focus on (prev) next input box.
+- app: Moved clangd initialization into a task (improves cold start time-to-first-frame).
+- app: Defer loading opened documents at startup until their tab is opened for the first time (improves cold start time-to-first-frame).
+- text_editor: Fixed bug where moving past the end of the last row wrapped to the start of the last row.
+- text_editor: Fixed diagnostic tooltip text alignment.
+- text_editor: Fixed stale hover highlight when editing.
+- jitcc: Fixed relative include paths with `..` segments.
+- jitcc: Added support for volatile load/store.
+- jitcc: Added basic atomic intrinsics (xchg, xadd and cmpxchg)/
+- jitcc: Various bug fixes and codegen improvements.
+- runtime: intrin.h
+
 ### 2026-11-28
 - app: UI style JSON
 - app: Added menu items for all available shortcuts (+ more)

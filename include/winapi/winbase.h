@@ -754,50 +754,6 @@ typedef struct _OFSTRUCT {
   CHAR szPathName[OFS_MAXPATHNAME];
 } OFSTRUCT,*LPOFSTRUCT,*POFSTRUCT;
 
-#ifndef NOWINBASEINTERLOCK
-#ifndef _NTOS_
-#define InterlockedIncrement                     _InterlockedIncrement
-#define InterlockedIncrementAcquire              InterlockedIncrement
-#define InterlockedIncrementRelease              InterlockedIncrement
-#define InterlockedDecrement                     _InterlockedDecrement
-#define InterlockedDecrementAcquire              InterlockedDecrement
-#define InterlockedDecrementRelease              InterlockedDecrement
-#define InterlockedExchange                      _InterlockedExchange
-#define InterlockedExchangeAdd                   _InterlockedExchangeAdd
-#define InterlockedCompareExchange               _InterlockedCompareExchange
-#define InterlockedCompareExchangeAcquire        InterlockedCompareExchange
-#define InterlockedCompareExchangeRelease        InterlockedCompareExchange
-#define InterlockedExchangePointer               _InterlockedExchangePointer
-#define InterlockedCompareExchangePointer        _InterlockedCompareExchangePointer
-#define InterlockedCompareExchangePointerAcquire _InterlockedCompareExchangePointer
-#define InterlockedCompareExchangePointerRelease _InterlockedCompareExchangePointer
-#define InterlockedAnd64                         _InterlockedAnd64
-#define InterlockedOr64                          _InterlockedOr64
-#define InterlockedXor64                         _InterlockedXor64
-#define InterlockedIncrement64                   _InterlockedIncrement64
-#define InterlockedDecrement64                   _InterlockedDecrement64
-#define InterlockedExchange64                    _InterlockedExchange64
-#define InterlockedExchangeAdd64                 _InterlockedExchangeAdd64
-#define InterlockedCompareExchange64             _InterlockedCompareExchange64
-#define InterlockedCompareExchangeAcquire64      InterlockedCompareExchange64
-#define InterlockedCompareExchangeRelease64      InterlockedCompareExchange64
-
-LONG InterlockedIncrement(LONG volatile *Addend);
-LONG InterlockedDecrement(LONG volatile *Addend);
-LONG InterlockedExchange(LONG volatile *Target,LONG Value);
-LONG InterlockedExchangeAdd(LONG volatile *Addend,LONG Value);
-LONG InterlockedCompareExchange(LONG volatile *Destination,LONG ExChange,LONG Comperand);
-PVOID InterlockedCompareExchangePointer(PVOID volatile *Destination,PVOID Exchange,PVOID Comperand);
-PVOID InterlockedExchangePointer(PVOID volatile *Target,PVOID Value);
-LONG64 InterlockedAnd64(LONG64 volatile *Destination,LONG64 Value);
-LONG64 InterlockedOr64(LONG64 volatile *Destination,LONG64 Value);
-LONG64 InterlockedXor64(LONG64 volatile *Destination,LONG64 Value);
-LONG64 InterlockedIncrement64(LONG64 volatile *Addend);
-LONG64 InterlockedDecrement64(LONG64 volatile *Addend);
-LONG64 InterlockedExchange64(LONG64 volatile *Target,LONG64 Value);
-LONG64 InterlockedExchangeAdd64(LONG64 volatile *Addend,LONG64 Value);
-LONG64 InterlockedCompareExchange64(LONG64 volatile *Destination,LONG64 ExChange,LONG64 Comperand);
-
 #if defined(_SLIST_HEADER_) && !defined(_NTOSP_)
 WINBASEAPI VOID WINAPI InitializeSListHead(PSLIST_HEADER ListHead);
 WINBASEAPI PSLIST_ENTRY WINAPI InterlockedPopEntrySList(PSLIST_HEADER ListHead);
@@ -805,8 +761,6 @@ WINBASEAPI PSLIST_ENTRY WINAPI InterlockedPushEntrySList(PSLIST_HEADER ListHead,
 WINBASEAPI PSLIST_ENTRY WINAPI InterlockedFlushSList(PSLIST_HEADER ListHead);
 WINBASEAPI USHORT WINAPI QueryDepthSList(PSLIST_HEADER ListHead);
 #endif // defined(_SLIST_HEADER_) && !defined(_NTOSP_)
-#endif // _NTOS_
-#endif // NOWINBASEINTERLOCK
 
 WINBASEAPI WINBOOL WINAPI FreeResource(HGLOBAL hResData);
 WINBASEAPI LPVOID WINAPI LockResource(HGLOBAL hResData);

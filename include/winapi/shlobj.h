@@ -1,6 +1,7 @@
 #ifndef SHLOBJ_H
 #define SHLOBJ_H
 
+#include <_jitcc.h>
 #include <windef.h>
 #include <guiddef.h>
 #include <objbase.h>
